@@ -88,7 +88,37 @@ La alta sensibilidad del diseño de componentes iguales motivó comparar el mism
 \begin{equation}
     Q_{PB} = \frac{1}{2}\sqrt{\frac{C_1}{C_2}} \quad (R_1 = R_2), \qquad Q_{PA} = \frac{1}{2}\sqrt{\frac{R_2}{R_1}} \quad (C_1 = C_2)
 \end{equation}
-lo que exige una dispersión de valores de $4 Q_p^2 = 26.2$. Con valores normalizados se eligió: pasabajos con $R_1 = R_2 = 13.3 \, [k\Omega]$, $C_1 = 47 \, [nF]$ y $C_2 = 1.8 \, [nF]$; pasaaltos con $C_1 = C_2 = 27 \, [nF]$, $R_1 = 1.5 \, [k\Omega]$ y $R_2 = 39.2 \, [k\Omega]$. Como ambas celdas tienen ganancia unitaria, toda la atenuación ($H_{PB} H_{PA} = 0.2476$) se concentra en un divisor a la entrada ($R_a = 53.6 \, [k\Omega]$, $R_b = 17.8 \, [k\Omega]$), y el circuito solo necesita dos amplificadores. Las frecuencias y factores de calidad obtenidos difieren menos de $0.4 \, [\%]$ de los teóricos, y la respuesta nominal es prácticamente igual a la del diseño principal (\autoref{fig:ug_nominal}).
+lo que exige una dispersión de valores de $4 Q_p^2 = 26.2$. Con valores normalizados se eligió: pasabajos con $R_1 = R_2 = 13.3 \, [k\Omega]$, $C_1 = 47 \, [nF]$ y $C_2 = 1.8 \, [nF]$; pasaaltos con $C_1 = C_2 = 27 \, [nF]$, $R_1 = 1.5 \, [k\Omega]$ y $R_2 = 39.2 \, [k\Omega]$. Como ambas celdas tienen ganancia unitaria, toda la atenuación ($H_{PB} H_{PA} = 0.2476$) se concentra en un divisor a la entrada ($R_a = 53.6 \, [k\Omega]$, $R_b = 17.8 \, [k\Omega]$), y el circuito solo necesita dos amplificadores (\autoref{fig:circuito_ug}). Las frecuencias y factores de calidad obtenidos difieren menos de $0.4 \, [\%]$ de los teóricos, y la respuesta nominal es prácticamente igual a la del diseño principal (\autoref{fig:ug_nominal}).
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{circuitikz}
+        % Etapa 1: pasabajos de ganancia unitaria
+        \draw (8.8,0) node[op amp, noinv input up, anchor=+] (U1) {$U_1$};
+        \draw (0,0) node[left]{$V_{in}$} to[R, l=$R_a$, a=$53.6\,k\Omega$, o-*] (2.6,0) coordinate (A)
+              to[R, l=$R_2$, a=$13.3\,k\Omega$, -*] (5.4,0) -- (U1.+);
+        \draw (A) to[R, l_={$R_b = 17.8\,k\Omega$}] (2.6,-2.4) node[ground]{};
+        \draw (5.4,0) to[C, l^={$C_2 = 1.8\,nF$}] (5.4,-2.4) node[ground]{};
+        \draw (A) -- (2.6,2.4) to[C, l=$C_1$, a=$47\,nF$] ($(U1.out)+(0.8,2.9)$) -- ($(U1.out)+(0.8,0)$);
+        \draw (U1.-) -- ++(-0.3,0) |- ($(U1.out)+(0,-1.3)$) -- (U1.out);
+        \draw (U1.out) to[short, -*] ($(U1.out)+(0.8,0)$) coordinate (PB);
+        % Etapa 2: pasaaltos de ganancia unitaria
+        \draw (PB) to[C, l=$C_3$, a=$27\,nF$] ++(2.6,0) coordinate (B)
+              to[C, l=$C_4$, a=$27\,nF$, *-*] ++(2.6,0) coordinate (B2);
+        \draw (B2) ++(2.4,0) node[op amp, noinv input up, anchor=+] (U2) {$U_2$};
+        \draw (B2) -- (U2.+);
+        \draw (B2) to[R, l_={$R_3 = 39.2\,k\Omega$}] ++(0,-2.4) node[ground]{};
+        \draw (B) -- ++(0,2.4) to[R, l=$R_4$, a=$1.5\,k\Omega$] ($(U2.out)+(0.8,2.9)$) -- ($(U2.out)+(0.8,0)$);
+        \draw (U2.-) -- ++(-0.3,0) |- ($(U2.out)+(0,-1.3)$) -- (U2.out);
+        \draw (U2.out) to[short, -*] ($(U2.out)+(0.8,0)$) to[short, -o] ++(0.8,0) node[right]{$V_{out}$};
+        \coordinate (Y) at (0,-4.3);
+        \node at ([xshift=-3cm]U1.out |- Y) {Etapa 1: pasabajos ($f_p = 1296\,Hz$, $k = 1$)};
+        \node at ([xshift=-3.5cm]U2.out |- Y) {Etapa 2: pasaaltos ($f_p = 771.5\,Hz$, $k = 1$)};
+    \end{circuitikz}}
+    \caption{Circuito del filtro con celdas Sallen-Key de ganancia unitaria: divisor de entrada, pasabajos y pasaaltos con seguidores.}
+    \label{fig:circuito_ug}
+\end{figure}
 
 \begin{figure}[H]
     \centering
