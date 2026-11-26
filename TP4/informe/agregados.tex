@@ -63,7 +63,7 @@ Para verificar la automatización, los mismos estudios se realizaron también en
     \centering
     \caption{Comparación entre simulaciones manuales en LTspice y simulaciones automatizadas.}
     \label{tab:validacion}
-    \begin{tabular}{|l|c|c|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{6.4cm}|c|c|}
         \hline
         \textbf{Magnitud} & \textbf{LTspice (manual)} & \textbf{Script} \\
         \hline
@@ -196,5 +196,5 @@ Todas las simulaciones anteriores utilizan amplificadores ideales. Las caracter�
 \begin{itemize}
     \item \underline{Banda de paso:} el rizado aumenta de $0.273$ a $0.322 \, [dB]$. A $1.3 \, [kHz]$ la ganancia de lazo abierto del LM324 es del orden de $800$ ($GBW = 1 \, [MHz]$ en el macromodelo; la hoja de datos indica $1.2 \, [MHz]$ típico \cite[sec.~6.10]{lm324}), de modo que la ganancia de las etapas se aparta levemente de $k$. Como el factor de calidad es muy sensible a $k$ ($S_k^{Q_p} = 6.7$), ese pequeño error se traduce en un desplazamiento apreciable del rizado.
     \item \underline{Bandas de rechazo:} la atenuación en $200 \, [Hz]$ y $5 \, [kHz]$ prácticamente no cambia ($34.49$ y $34.79 \, [dB]$).
-    \item \underline{Alta frecuencia:} con el amplificador ideal la atenuación crece indefinidamente ($87 \, [dB]$ en $100 \, [kHz]$). Con el LM324 alcanza un máximo de $68 \, [dB]$ en $42 \, [kHz]$ y luego disminuye ($62 \, [dB]$ en $100 \, [kHz]$). En la celda pasabajos, la señal llega a la salida a través de $C_1$, y a esas frecuencias la ganancia de lazo del amplificador ya no alcanza para mantener su impedancia de salida despreciable. El efecto no compromete la especificación.
+    \item \underline{Alta frecuencia:} con el amplificador ideal, la atenuación crece sin límite ($87 \, [dB]$ en $100 \, [kHz]$). Con el LM324 alcanza un máximo de $68 \, [dB]$ en $42 \, [kHz]$ y luego disminuye ($62 \, [dB]$ en $100 \, [kHz]$). En la celda pasabajos, la señal llega a la salida a través de $C_1$, y a esas frecuencias la ganancia de lazo del amplificador ya no alcanza para mantener su impedancia de salida despreciable. El efecto no compromete la especificación.
 \end{itemize}

@@ -77,11 +77,12 @@ Con $C = 8.2 \, [nF]$ (serie E12):
 
 La celda tiene ganancia $k = 2.609$ en continua, pero la \autoref{eq:bicuad} requiere $H_{PB} = 0.4952$. La diferencia se compensa con la técnica de atenuación de entrada \cite[sec.~7.6, ecs.~7.40--7.41]{daryanani}: $R_1$ se reemplaza por un divisor resistivo $R_a$--$R_b$, cuyo equivalente de Thévenin es una fuente $\alpha V_{in}$ con resistencia serie $R_a \parallel R_b$, que debe igualar a la $R_1$ original:
 \begin{equation}
-    \alpha_{PB} = \frac{H_{PB}}{k} = \frac{0.4952}{2.609} = 0.1898,
-    \qquad
+\begin{gathered}
+    \alpha_{PB} = \frac{H_{PB}}{k} = \frac{0.4952}{2.609} = 0.1898 \\
     R_a = \frac{R}{\alpha_{PB}} = 79.0 \, [k\Omega] \rightarrow 76.8 \, [k\Omega],
     \qquad
     R_b = \frac{R}{1 - \alpha_{PB}} = 18.5 \, [k\Omega] \rightarrow 18.7 \, [k\Omega]
+\end{gathered}
 \end{equation}
 Con estos valores, $R_a \parallel R_b = 15.04 \, [k\Omega]$ y $\alpha = 0.1958$.
 
@@ -206,7 +207,8 @@ La etapa pasabajos tiene una ganancia en continua de $\alpha k = 0.511$ ($-5.8 \
     \label{tab:nominal}
     \begin{tabular}{|l|c|c|c|}
         \hline
-        & \textbf{Rizado} & \textbf{Atenuación en 200 Hz} & \textbf{Atenuación en 5 kHz} \\
+        & \textbf{Rizado} & \textbf{Atenuación} & \textbf{Atenuación} \\
+        & & \textbf{en 200 Hz} & \textbf{en 5 kHz} \\
         \hline
         Especificación & $\leq 0.25 \, [dB]$ & $\geq 30 \, [dB]$ & $\geq 30 \, [dB]$ \\
         Aproximación teórica & $0.25 \, [dB]$ & $34.83 \, [dB]$ & $34.83 \, [dB]$ \\
@@ -302,9 +304,9 @@ En el primer caso (\autoref{fig:peor_wp}) la curva se desplaza sin deformarse: $
     \centering
     \caption{Peor caso del ancho de banda ($\delta = 10 \, [\%]$).}
     \label{tab:peor_bw}
-    \begin{tabular}{|c|c|c|c|l|}
+    \begin{tabular}{|c|c|c|c|>{\raggedright\arraybackslash}p{4.6cm}|}
         \hline
-        \textbf{Caso} & $\boldsymbol{k}$ & $\boldsymbol{Q_p}$ \textbf{(PB / PA)} & \textbf{Polos del pasabajos [rad/s]} & \textbf{Resultado} \\
+        \textbf{Caso} & $\boldsymbol{k}$ & $\boldsymbol{Q_p}$ \textbf{(PB / PA)} & \textbf{Polos PB [rad/s]} & \textbf{Resultado} \\
         \hline
         $s = +1$ & $2.316$ & $0.87$ / $0.87$ & $-4689 \pm j\,6729$ & Ganancia $-13.4 \, [dB]$, rechazo relativo $23.6 \, [dB]$ \\
         Nominal  & $2.609$ & $2.57$ / $2.56$ & $-1579 \pm j\,7965$ & Cumple salvo el rizado ($0.27 \, [dB]$) \\
